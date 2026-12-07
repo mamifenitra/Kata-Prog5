@@ -1,3 +1,4 @@
+const CONJURED_PREFIX = 'Conjured';
 export class Item {
   name: string;
   sellIn: number;
@@ -45,7 +46,11 @@ export class GildedRose {
         this.updateBackstage(item, expired);
         break;
       default:
-        this.changeQuality(item, expired ? -2 : -1);
+        if (item.name.startsWith(CONJURED_PREFIX)) {
+          this.changeQuality(item, expired ? -4 : -2);
+        } else {
+          this.changeQuality(item, expired ? -2 : -1);
+        }
     }
   }
 

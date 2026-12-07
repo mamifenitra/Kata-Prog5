@@ -39,4 +39,13 @@ describe('Gilded Rose', () => {
   it('Backstage tombe à 0 après le concert', () => {
     expect(update(BACKSTAGE, 0, 20).quality).toBe(0);
   });
+    it('Conjured baisse 2 fois plus vite', () => {
+    expect(update('Conjured Mana Cake', 5, 10).quality).toBe(8);
+  });
+  it('Conjured périmé baisse de 4', () => {
+    expect(update('Conjured Mana Cake', 0, 10).quality).toBe(6);
+  });
+  it('Conjured ne passe pas sous 0', () => {
+    expect(update('Conjured Mana Cake', 5, 1).quality).toBe(0);
+  });
 });
