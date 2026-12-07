@@ -75,4 +75,18 @@ class GildedRoseTest extends TestCase
     {
         $this->assertSame(0, $this->update(self::BACKSTAGE, 0, 20)->quality);
     }
+        public function testConjuredBaisseDeuxFoisPlusVite(): void
+    {
+        $this->assertSame(8, $this->update('Conjured Mana Cake', 5, 10)->quality);
+    }
+
+    public function testConjuredPerimeBaisseDeQuatre(): void
+    {
+        $this->assertSame(6, $this->update('Conjured Mana Cake', 0, 10)->quality);
+    }
+
+    public function testConjuredNePasseJamaisSousZero(): void
+    {
+        $this->assertSame(0, $this->update('Conjured Mana Cake', 5, 1)->quality);
+    }
 }

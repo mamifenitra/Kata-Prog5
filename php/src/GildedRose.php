@@ -9,6 +9,7 @@ final class GildedRose
     private const AGED_BRIE = 'Aged Brie';
     private const SULFURAS = 'Sulfuras, Hand of Ragnaros';
     private const BACKSTAGE = 'Backstage passes to a TAFKAL80ETC concert';
+    private const CONJURED_PREFIX = 'Conjured';
 
     private const MIN_QUALITY = 0;
     private const MAX_QUALITY = 50;
@@ -64,13 +65,15 @@ final class GildedRose
         }
     }
 
-    private function updateNormal(Item $item): void
+        private function updateNormal(Item $item): void
     {
-        $this->changeQuality($item, -1);
+        $rate = str_starts_with($item->name, self::CONJURED_PREFIX) ? 2 : 1;
+
+        $this->changeQuality($item, -$rate);
         $item->sellIn--;
 
         if ($item->sellIn < 0) {
-            $this->changeQuality($item, -1);
+            $this->changeQuality($item, -$rate);
         }
     }
 
